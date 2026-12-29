@@ -1,5 +1,8 @@
 # AGRI LINK SUDAN — أغري لينك السودان
 
+> **الموقع الإلكتروني التفاعلي المباشر:** https://waleden2020-design.github.io/agri-link-sudan/  
+> **الوثيقة الشاملة (PDF عربي):** https://waleden2020-design.github.io/agri-link-sudan/AGRI_LINK_SUDAN_Documentation_AR.pdf
+
 منصة وساطة زراعية رقمية ذكية للسودان مبنية وفق خط الأساس المعتمد (**القرارات 1–65**) بنمط **Modular Monolith** وواجهة **PWA Offline-first / Mobile-first**.
 
 ## المكونات الرئيسية
