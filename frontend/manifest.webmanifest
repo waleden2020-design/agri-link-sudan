@@ -1,0 +1,19 @@
+{
+  "name": "AGRI LINK SUDAN — أغري لينك السودان",
+  "short_name": "AgriLinkSD",
+  "description": "منصة الوساطة الزراعية الرقمية الذكية للسودان (Offline-first PWA)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#0f4c35",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/static/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGRI LINK SUDAN — منصة أغري لينك السودان</title>
+  <meta name="description" content="منصة الوساطة الزراعية الرقمية الذكية للسودان — عرض تفاعلي مباشر (السوق، المطابقة الذكية، التسعير الإرشادي، اللوجستيات، والوثيقة الشاملة)." />
+  <meta property="og:title" content="AGRI LINK SUDAN — أغري لينك السودان" />
+  <meta property="og:description" content="منصة وساطة زراعية رقمية مدعومة بالذكاء الاصطناعي للسودان (القضارف • سنار • النيل الأبيض)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #0f4c35;
+      --brand-hover: #0b3a28;
+      --brand-soft: #e8f2ee;
+      --brand-mid: #1d6b4d;
+      --accent: #b8862b;
+      --accent-soft: #fbf5e8;
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --card-alt: #f8faf9;
+      --border: #d9e2de;
+      --text: #16241f;
+      --muted: #52635c;
+      --success: #067647;
+      --success-soft: #ecfdf3;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 10px rgba(15, 76, 53, 0.06);
+      --font: "Noto Sans Arabic", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; }
+    a { color: var(--brand); text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .pilot-strip {
+      background: var(--brand);
+      color: #e9f5ef;
+      font-size: 0.8rem;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .gold-pill {
+      background: rgba(212, 162, 76, 0.22);
+      color: #f8e2b5;
+      border: 1px solid rgba(212, 162, 76, 0.5);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+
+    .app-header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand svg { width: 42px; height: 42px; flex-shrink: 0; }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--brand); line-height: 1.2; }
+    .brand p { margin: 0; font-size: 0.78rem; color: var(--muted); }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 13px; border-radius: var(--radius-sm); font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--card-alt); border-color: #b7c6bf; }
+    .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-gold { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    .nav-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      border-top: 1px solid #edf2ef;
+    }
+    .nav-tab {
+      background: transparent; border: none; border-bottom: 3px solid transparent;
+      color: var(--muted); padding: 11px 14px; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s;
+    }
+    .nav-tab:hover { color: var(--brand); }
+    .nav-tab.active { color: var(--brand); border-bottom-color: var(--brand); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 18px 16px 48px; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0b3a28 0%, #0f4c35 60%, #1b6549 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 6px 22px rgba(15, 76, 53, 0.16);
+    }
+    .hero-banner h2 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; }
+    .hero-banner p { margin: 0; font-size: 0.88rem; color: #d8ece3; max-width: 640px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 15px; box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); }
+    .kpi-value { font-size: 1.28rem; font-weight: 800; color: var(--brand); margin: 2px 0; }
+    .kpi-foot { font-size: 0.74rem; color: var(--muted); }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .panel-title { margin: 0; font-size: 1.04rem; font-weight: 800; color: var(--brand); }
+    .panel-sub { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+
+    .split { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .input, .select {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: var(--radius-sm); padding: 8px 11px; font-size: 0.88rem; outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(15, 76, 53, 0.1); }
+    .grow { flex: 1 1 190px; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+    .listing-card {
+      background: var(--card-alt); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; display: flex; flex-direction: column; gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .listing-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,76,53,0.09); }
+    .crop-tag { background: var(--brand-soft); color: var(--brand); padding: 2px 9px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; }
+    .grade-tag { background: var(--accent-soft); color: #8c6318; border: 1px solid #ead4a4; padding: 1px 7px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
+    .verified { color: var(--success); font-size: 0.76rem; font-weight: 700; }
+    .unverified { color: var(--muted); font-size: 0.76rem; }
+    .price-big { font-size: 1.18rem; font-weight: 800; color: var(--brand); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-gold { background: var(--accent-soft); color: #8c6318; }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+
+    .bar-row { margin-bottom: 8px; font-size: 0.8rem; }
+    .bar-head { display: flex; justify-content: space-between; margin-bottom: 2px; }
+    .bar-track { height: 8px; background: #e3ebe7; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand-mid)); border-radius: 999px; }
+
+    .advisory {
+      background: var(--accent-soft); border: 1px solid #ead4a4; border-radius: var(--radius-sm);
+      padding: 10px 13px; font-size: 0.82rem; color: #69490d; margin-top: 10px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+    th { background: var(--card-alt); color: var(--muted); font-weight: 700; white-space: nowrap; }
+
+    .map-box { background: var(--card-alt); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; text-align: center; }
+    .state-pin { cursor: pointer; }
+    .state-pin:hover { opacity: 0.85; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .hidden { display: none !important; }
+
+    .footer {
+      text-align: center; color: var(--muted); font-size: 0.8rem;
+      padding: 20px 16px; border-top: 1px solid var(--border); background: var(--card);
+    }
+  </style>
+</head>
+<body>
+  <div class="pilot-strip">
+    <span id="pilotText">النطاق التجريبي: القضارف • سنار • النيل الأبيض | السمسم • الذرة الرفيعة • الفول السوداني</span>
+    <span class="gold-pill" id="commText">العمولة المعتمدة: 2% (1% بائع + 1% مشتري) عند اكتمال الصفقة فقط</span>
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg" aria-label="Logo">
+          <rect width="192" height="192" rx="40" fill="#0f4c35"/>
+          <path d="M96 150c-3-42-25-70-58-82 28 2 50 18 58 46 8-28 30-44 58-46-33 12-55 40-58 82z" fill="#d4a24c"/>
+          <circle cx="96" cy="52" r="14" fill="#ffffff"/>
+        </svg>
+        <div>
+          <h1 id="brandTitle">أغري لينك السودان</h1>
+          <p id="brandSub">منصة الوساطة الزراعية الرقمية الذكية للسودان</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-gold" href="AGRI_LINK_SUDAN_Documentation_AR.pdf" target="_blank" rel="noopener">📄 الوثيقة الكاملة PDF</a>
+        <a class="btn btn-sm" href="https://github.com/waleden2020-design/agri-link-sudan" target="_blank" rel="noopener">GitHub</a>
+        <button class="btn btn-sm" id="langBtn" type="button">EN</button>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Navigation">
+      <button class="nav-tab active" data-tab="market" id="tMarket" type="button">السوق والعروض</button>
+      <button class="nav-tab" data-tab="matching" id="tMatch" type="button">المطابقة والأسعار</button>
+      <button class="nav-tab" data-tab="deals" id="tDeals" type="button">حاسبة الصفقة والعمولة</button>
+      <button class="nav-tab" data-tab="logistics" id="tLog" type="button">النقل والاستلام</button>
+      <button class="nav-tab" data-tab="decisions" id="tDec" type="button">سجل القرارات (65)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <div>
+        <h2 id="heroTitle">AGRI LINK SUDAN — العرض التفاعلي المباشر</h2>
+        <p id="heroDesc">نموذج منصة وساطة زراعية رقمية مدعومة بالذكاء الاصطناعي للسودان، مبني على خط الأساس المعتمد (65 قراراً) بمعمارية FastAPI Modular Monolith وقاعدة بيانات PostgreSQL + PostGIS (12 مخططاً) وواجهة Offline-first PWA.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="AGRI_LINK_SUDAN_Documentation_AR.pdf" target="_blank" rel="noopener">تحميل الوثيقة (PDF)</a>
+        <a class="btn" href="AGRI_LINK_SUDAN_Documentation.html" target="_blank" rel="noopener">قراءة الوثيقة بالمتصفح</a>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- MARKET -->
+    <section id="tab-market" class="tab-panel active">
+      <div class="split">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">سوق المحاصيل النشطة</h2>
+              <p class="panel-sub">تجربة بحث وتصفية ومقارنة وإضافة عروض مباشرة (القرار 10)</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm" id="compareBtn" type="button">مقارنة المحدد</button>
+              <button class="btn btn-sm btn-primary" id="toggleAddBtn" type="button">+ إضافة عرض</button>
+            </div>
+          </div>
+
+          <div id="addForm" class="hidden" style="background:var(--card-alt);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:14px;">
+            <div class="grid-3" style="margin-bottom:8px;">
+              <select class="select" id="newCrop">
+                <option value="السمسم">السمسم</option>
+                <option value="الذرة الرفيعة">الذرة الرفيعة</option>
+                <option value="الفول السوداني">الفول السوداني</option>
+              </select>
+              <select class="select" id="newState">
+                <option value="القضارف">القضارف</option>
+                <option value="سنار">سنار</option>
+                <option value="النيل الأبيض">النيل الأبيض</option>
+              </select>
+              <select class="select" id="newGrade"><option value="A">درجة A</option><option value="B">درجة B</option></select>
+              <input class="input" id="newVariety" placeholder="الصنف (مثال: أبيض القضارف)" />
+              <input class="input" id="newQty" type="number" value="15" placeholder="الكمية (طن)" />
+              <input class="input" id="newPrice" type="number" value="3050000" placeholder="السعر (SDG)" />
+            </div>
+            <button class="btn btn-primary btn-sm" id="saveListingBtn" type="button">حفظ العرض في السوق</button>
+          </div>
+
+          <div class="toolbar">
+            <input class="input grow" id="searchBox" type="search" placeholder="ابحث بالصنف أو الولاية أو الوصف..." />
+            <select class="select" id="cropFilter">
+              <option value="">كل المحاصيل</option>
+              <option value="السمسم">السمسم</option>
+              <option value="الذرة الرفيعة">الذرة الرفيعة</option>
+              <option value="الفول السوداني">الفول السوداني</option>
+            </select>
+            <select class="select" id="stateFilter">
+              <option value="">كل الولايات</option>
+              <option value="القضارف">القضارف</option>
+              <option value="سنار">سنار</option>
+              <option value="النيل الأبيض">النيل الأبيض</option>
+            </select>
+          </div>
+
+          <div class="cards-grid" id="listingsGrid"></div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <h2 class="panel-title">خارطة الولايات التجريبية (GIS)</h2>
+            <p class="panel-sub" style="margin-bottom:10px;">اضغط على أي ولاية لتصفية العروض (18 ولاية مدعومة)</p>
+            <div class="map-box" id="mapBox"></div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">طلبات الشراء المفتوحة</h2>
+            <p class="panel-sub" style="margin-bottom:10px;">اضغط «مطابقة ذكية» لتجربة المحرك</p>
+            <div id="requestsBox"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="compareBox" class="panel hidden"></div>
+    </section>
+
+    <!-- MATCHING & AI -->
+    <section id="tab-matching" class="tab-panel">
+      <div class="grid-2">
+        <div class="panel">
+          <h2 class="panel-title">محرك المطابقة الذكية المفسَّر (القرار 13)</h2>
+          <p class="panel-sub" style="margin-bottom:10px;">الأوزان التجريبية: 35% مواصفات • 25% سعر • 20% كمية • 10% موقع • 10% موعد — البيانات الناقصة لا تُحتسب إيجابياً</p>
+          <div class="toolbar">
+            <select class="select grow" id="matchReqSel"></select>
+            <button class="btn btn-primary" id="runMatchBtn" type="button">تشغيل المطابقة</button>
+          </div>
+          <div id="matchResults"></div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">التسعير الإرشادي بالذكاء الاصطناعي (القرار 11)</h2>
+          <p class="panel-sub" style="margin-bottom:10px;">تقدير إرشادي موثّق المصدر والتاريخ دون ضمان أو اختلاق أسعار</p>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <select class="select" id="aiCropSel">
+              <option value="السمسم">السمسم</option>
+              <option value="الذرة الرفيعة">الذرة الرفيعة</option>
+              <option value="الفول السوداني">الفول السوداني</option>
+            </select>
+            <select class="select" id="aiStateSel">
+              <option value="القضارف">القضارف</option>
+              <option value="سنار">سنار</option>
+              <option value="النيل الأبيض">النيل الأبيض</option>
+            </select>
+          </div>
+          <input class="input" id="aiPriceIn" type="number" value="3150000" placeholder="سعر البائع المقترح (SDG/طن)" style="width:100%;margin-bottom:10px;" />
+          <button class="btn btn-primary" id="aiCalcBtn" style="width:100%;margin-bottom:10px;" type="button">تحليل السعر الإرشادي</button>
+          <div id="aiResult"></div>
+          <div class="advisory">
+            <strong>تنبيه جودة المحصول (القرار 12):</strong> تحليل الصور يقتصر على الصفات الظاهرية فقط؛ ولا يثبت نسبة الرطوبة أو السموم أو الجودة المخبرية.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEALS & COMMISSION -->
+    <section id="tab-deals" class="tab-panel">
+      <div class="panel">
+        <h2 class="panel-title">حاسبة الصفقة والتسوية الجزئية والعمولة (القرارات 2، 4، 43، 44)</h2>
+        <p class="panel-sub" style="margin-bottom:14px;">العمولة المعتمدة 2% إجمالاً (1% بائع + 1% مشتري) من القيمة النهائية المعتمدة بعد الفحص، وتُجمَّد تلقائياً أثناء النزاع</p>
+        <div class="grid-3" style="margin-bottom:14px;">
+          <label style="font-size:0.82rem;font-weight:700;">الكمية المتفق عليها (طن)<input class="input" id="simAgreedQty" type="number" value="20" style="width:100%;margin-top:4px;" /></label>
+          <label style="font-size:0.82rem;font-weight:700;">الكمية المقبولة فعلياً (طن)<input class="input" id="simReceivedQty" type="number" value="18" style="width:100%;margin-top:4px;" /></label>
+          <label style="font-size:0.82rem;font-weight:700;">السعر المتفق عليه للطن (SDG)<input class="input" id="simPrice" type="number" value="3120000" style="width:100%;margin-top:4px;" /></label>
+        </div>
+        <div class="kpi-grid" id="simOutput"></div>
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer;">
+          <input type="checkbox" id="simDispute" />
+          <span>محاكاة نزاع مفتوح (تجميد العمولة تلقائياً — القرار 4)</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- LOGISTICS -->
+    <section id="tab-logistics" class="tab-panel">
+      <div class="grid-2">
+        <div class="panel">
+          <h2 class="panel-title">مزودو النقل المستقلون (القرارات 38–39)</h2>
+          <p class="panel-sub" style="margin-bottom:12px;">المنصة تنسق ناقلين مستقلين ولا تملك أسطولاً وتفصل تكلفة النقل عن قيمة المحصول</p>
+          <div class="listing-card" style="margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>شركة الشروق للنقليات الزراعية</strong><span class="badge badge-green">Approved</span></div>
+            <div class="panel-sub">التغطية: القضارف، سنار، النيل الأبيض، الخرطوم • 420 SDG/طن·كم</div>
+            <div class="panel-sub">المركبات: شاحنة 25 طن (ق ض 4581)، مقطورة 40 طن (ق ض 9012)</div>
+          </div>
+          <div class="listing-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>مؤسسة الرهد للشحن البري</strong><span class="badge badge-green">Approved</span></div>
+            <div class="panel-sub">التغطية: سنار، النيل الأبيض، الجزيرة • 460 SDG/طن·كم</div>
+            <div class="panel-sub">المركبات: شاحنة 20 طن (س ن 2219)</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">تقدير تكلفة النقل غير الملزم (القرار 40)</h2>
+          <p class="panel-sub" style="margin-bottom:12px;">منفصل عن صفقة المحصول ويتطلب موافقة الطرفين</p>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <label style="font-size:0.82rem;font-weight:700;">المسافة (كم)<input class="input" id="logDist" type="number" value="340" style="width:100%;margin-top:4px;" /></label>
+            <label style="font-size:0.82rem;font-weight:700;">الكمية (طن)<input class="input" id="logTons" type="number" value="20" style="width:100%;margin-top:4px;" /></label>
+          </div>
+          <div id="logResult" style="background:var(--brand-soft);border-radius:10px;padding:14px;margin-bottom:10px;"></div>
+          <ul style="font-size:0.82rem;color:var(--muted);padding-inline-start:18px;margin:0;">
+            <li>وصول المركبة وحده لا يثبت التسليم (يتطلب OTP أو صورة + تأكيد المشتري — القرار 41).</li>
+            <li>إلغاء النقل لا يلغي صفقة بيع المحصول تلقائياً (القرار 45).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- DECISIONS -->
+    <section id="tab-decisions" class="tab-panel">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">سجل محاور القرارات المعتمدة (1–65)</h2>
+            <p class="panel-sub">للاطلاع على الجدول الكامل لكل قرار، افتح <a href="AGRI_LINK_SUDAN_Documentation_AR.pdf" target="_blank">ملف PDF الرسمي</a> أو <a href="AGRI_LINK_SUDAN_Documentation.html" target="_blank">النسخة HTML</a></p>
+          </div>
+          <input class="input" id="decSearch" type="search" placeholder="ابحث في المحاور..." style="min-width:200px;" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المحور وأرقام القرارات</th><th>ملخص الضوابط المعتمدة</th></tr></thead>
+            <tbody id="decTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>AGRI LINK SUDAN</strong> — نسخة العرض العام على GitHub Pages |
+    <a href="https://github.com/waleden2020-design/agri-link-sudan" target="_blank" rel="noopener">عرض الكود المصدري الكامل (FastAPI + PostGIS + PWA)</a>
+  </footer>
+
+  <script>
+    const fmt = (n) => Number(n || 0).toLocaleString("en-US");
+    let lang = "ar";
+    let selectedCompare = new Set();
+
+    let listings = [
+      { id: 1, crop: "السمسم", variety: "أبيض القضارف", grade: "A", qty: 40, unit: "طن", price: 3150000, state: "القضارف", loc: "الفاو", moisture: 5.4, verified: true, date: "2026-12-30", desc: "سمسم أبيض نقي محصول موسم 2026 مفحوص ومعبأ في جوالات خيش قياسية." },
+      { id: 2, crop: "السمسم", variety: "أحمر مخلوط", grade: "B", qty: 25, unit: "طن", price: 2850000, state: "القضارف", loc: "بلدية القضارف", moisture: null, verified: true, date: "2027-01-05", desc: "سمسم أحمر مخلوط جاهز للتحميل من مخازن سوق القضارف." },
+      { id: 3, crop: "الذرة الرفيعة", variety: "فتريتة", grade: "A", qty: 120, unit: "طن", price: 920000, state: "سنار", loc: "سنجة", moisture: 10.8, verified: false, date: "2026-12-31", desc: "ذرة فتريتة عالية الجودة خالية من الشوائب الظاهرية." },
+      { id: 4, crop: "الفول السوداني", variety: "سودري (مقشر)", grade: "A", qty: 30, unit: "طن", price: 2400000, state: "النيل الأبيض", loc: "كوستي", moisture: 6.9, verified: true, date: "2027-01-02", desc: "فول سوداني مقشر درجة أولى مناسب للمصانع والتصدير." },
+      { id: 5, crop: "الذرة الرفيعة", variety: "ود أحمد", grade: "A", qty: 80, unit: "جوال 100كجم", price: 96000, state: "سنار", loc: "الدندر", moisture: 10.2, verified: false, date: "2027-01-10", desc: "معبأ في جوالات وزن 100 كجم للجوال الواحد." }
+    ];
+
+    const requests = [
+      { id: 1, crop: "السمسم", grade: "A", maxMoisture: 6.0, qty: 30, targetPrice: 3200000, state: "القضارف", neededBy: "2027-01-10" },
+      { id: 2, crop: "الذرة الرفيعة", grade: "A", maxMoisture: 12.0, qty: 100, targetPrice: 940000, state: "النيل الأبيض", neededBy: "2027-01-20" },
+      { id: 3, crop: "الفول السوداني", grade: "A", maxMoisture: 7.5, qty: 20, targetPrice: 2450000, state: "النيل الأبيض", neededBy: "2027-01-15" }
+    ];
+
+    const priceRef = {
+      "السمسم": { "القضارف": [3050000, 3100000, 3180000], "سنار": [3020000], "النيل الأبيض": [3080000] },
+      "الذرة الرفيعة": { "سنار": [910000, 935000], "القضارف": [895000], "النيل الأبيض": [925000] },
+      "الفول السوداني": { "النيل الأبيض": [2380000, 2420000], "سنار": [2210000], "القضارف": [2350000] }
+    };
+
+    const decRows = [
+      ["الأساس التجاري (القرار 1)", "منصة وساطة رقمية لا تشتري المحاصيل ولا تخزنها ولا تنقلها مادياً."],
+      ["المالية والعمولات والمدفوعات (2، 3، 5، 36، 37)", "عمولة 2% إجمالاً (1% بائع + 1% مشتري) عند الاكتمال فقط؛ دفع يدوي وبوابة callbacks مع Idempotency دون تخزين بيانات البطاقات."],
+      ["النزاعات والسمعة (4، 22)", "6 حالات نزاع تجمّد العمولة (الوسيط لا يحسم النزاعات)؛ تقييم متبادل 1–5 بعد الاكتمال فقط دون تكرار."],
+      ["الأدوار والهوية والصلاحيات (6، 7، 32، 33)", "6 أدوار أساسية (Farmer, Trader, Buyer, Broker, Admin, Organization) مع OTP ووثيقة هوية وRBAC + ABAC."],
+      ["اللغة والواجهات (8–10)", "عربية افتراضية RTL مع إنجليزية اختيارية LTR، تصميم Enterprise Professional وMobile-first، وبطاقات + جداول ومقارنة وتصدير."],
+      ["الذكاء الاصطناعي والتسعير والمطابقة (11–13، 23–24، 48–49)", "تسعير إرشادي موثّق المصدر والتاريخ، صور ظاهرية فقط (لا تثبت الرطوبة أو السموم)، ومطابقة أولية 35/25/20/10/10."],
+      ["التفاوض والاتفاقيات (14)", "محادثات وعروض مضادة وتعديل السعر والكمية والقبول الذي ينشئ اتفاقية موثقة."],
+      ["الخرائط والوحدات والنطاق الجغرافي (15–19)", "OSM/Leaflet/PostGIS، دعم وحدات kg/ton/جوال/كيس دون تحويل صامت، و18 ولاية سودانية (3 ولايات تجريبية: القضارف، سنار، النيل الأبيض)."],
+      ["العمل دون اتصال والمزامنة (20، 21، 47)", "PWA + Service Worker + IndexedDB وطابور مزامنة Idempotent وكشف التعارضات؛ المدفوعات النهائية والاتفاقيات والنزاعات تبقى خادمية."],
+      ["المعمارية وقاعدة البيانات والأمن (25–35)", "Modular Monolith، FastAPI REST /api/v1/، PostgreSQL + PostGIS (12 مخططاً)، Hybrid File Storage، Docker، وPITR/WAL."],
+      ["النقل والتسليم والفحص والتسوية (38–46)", "مزودون مستقلون (6 حالات)، تقدير غير ملزم، إثبات OTP/صورة، قبول جزئي يعيد حساب العمولة، وإلغاء النقل لا يلغي البيع تلقائياً."],
+      ["الحوكمة والخصوصية والامتثال (50–54)", "تصنيف 4 مستويات (Public/Internal/Confidential/Restricted)، موافقات منفصلة، حقوق صاحب البيانات، ومراجعة قانونية سودانية قبل الإطلاق."],
+      ["الجودة وخطة التنفيذ والاعتماد (55–65)", "أهداف أداء واختبارات شاملة، جدول تنفيذ 20–24 أسبوعاً، حزمة أكاديمية كاملة، واعتماد مشروط (القرار 65)."]
+    ];
+
+    function renderKPIs() {
+      const kpis = [
+        ["العروض النشطة", listings.length, "سوق المحاصيل"],
+        ["طلبات الشراء", requests.length, "جاهزة للمطابقة"],
+        ["الولايات المدعومة", "18 (3 تجريبية)", "القضارف • سنار • النيل الأبيض"],
+        ["العمولة المعتمدة", "2%", "1% بائع + 1% مشتري"],
+        ["الاختبارات الآلية", "6 / 6 ناجحة", "pytest + FastAPI"],
+      ];
+      document.getElementById("kpiGrid").innerHTML = kpis.map(([l, v, f]) => `
+        <div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value">${v}</div><div class="kpi-foot">${f}</div></div>
+      `).join("");
+    }
+
+    function renderMap() {
+      const counts = {};
+      listings.forEach(l => counts[l.state] = (counts[l.state] || 0) + 1);
+      const pins = [
+        { name: "القضارف", x: 252, y: 126, c: "#0f4c35" },
+        { name: "سنار", x: 205, y: 162, c: "#1d6b4d" },
+        { name: "النيل الأبيض", x: 138, y: 158, c: "#b8862b" },
+        { name: "الخرطوم", x: 168, y: 74, c: "#64748b" },
+      ];
+      document.getElementById("mapBox").innerHTML = `
+        <svg viewBox="0 0 320 220" width="100%" style="max-width:300px;">
+          <path d="M90,25 L235,20 L275,70 L285,125 L250,185 L185,205 L110,195 L45,155 L35,90 Z" fill="#e8f2ee" stroke="#0f4c35" stroke-width="2" />
+          <path d="M165,25 Q180,95 160,195" fill="none" stroke="#60a5fa" stroke-width="3" opacity="0.65"/>
+          ${pins.map(p => `
+            <g class="state-pin" onclick="document.getElementById('stateFilter').value='${counts[p.name] ? p.name : ''}';renderListings();">
+              <circle cx="${p.x}" cy="${p.y}" r="${counts[p.name] ? 15 : 10}" fill="${p.c}" />
+              <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">${counts[p.name] || 0}</text>
+              <text x="${p.x}" y="${p.y + 29}" text-anchor="middle" fill="#16241f" font-size="11.5" font-weight="700">${p.name}</text>
+            </g>
+          `).join("")}
+        </svg>
+      `;
+    }
+
+    function renderListings() {
+      const q = document.getElementById("searchBox").value.trim();
+      const cf = document.getElementById("cropFilter").value;
+      const sf = document.getElementById("stateFilter").value;
+      const list = listings.filter(l =>
+        (!cf || l.crop === cf) && (!sf || l.state === sf) && (!q || (l.variety + l.crop + l.state + l.desc).includes(q))
+      );
+      document.getElementById("listingsGrid").innerHTML = list.map(l => `
+        <article class="listing-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="crop-tag">${l.crop}</span>
+              <span class="grade-tag">${l.grade}</span>
+            </div>
+            <span class="${l.verified ? "verified" : "unverified"}">${l.verified ? "✓ موثق" : "قيد التحقق"}</span>
+          </div>
+          <div>
+            <strong style="font-size:0.96rem;">${l.variety}</strong>
+            <div class="price-big">${fmt(l.price)} <span style="font-size:0.75rem;color:var(--muted);font-weight:500;">SDG / ${l.unit}</span></div>
+          </div>
+          <div class="meta">
+            <span>📦 ${fmt(l.qty)} ${l.unit}</span>
+            <span>📍 ${l.state}${l.loc ? " - " + l.loc : ""}</span>
+            <span>💧 ${l.moisture !== null ? l.moisture + "%" : "غير مفحوص"}</span>
+          </div>
+          <p class="panel-sub">${l.desc}</p>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;cursor:pointer;margin-top:auto;padding-top:6px;border-top:1px solid #e6ede9;">
+            <input type="checkbox" ${selectedCompare.has(l.id) ? "checked" : ""} onchange="toggleCompare(${l.id})" /> تحديد للمقارنة
+          </label>
+        </article>
+      `).join("") || `<p class="panel-sub">لا توجد عروض مطابقة.</p>`;
+    }
+
+    function toggleCompare(id) {
+      if (selectedCompare.has(id)) selectedCompare.delete(id);
+      else selectedCompare.add(id);
+    }
+
+    function renderRequests() {
+      document.getElementById("requestsBox").innerHTML = requests.map(r => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);">
+          <div>
+            <strong style="font-size:0.88rem;">${r.crop} — ${r.qty} طن</strong>
+            <div class="panel-sub">المستهدف: ${fmt(r.targetPrice)} SDG • ${r.state}</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="jumpMatch(${r.id})" type="button">مطابقة ذكية</button>
+        </div>
+      `).join("");
+      document.getElementById("matchReqSel").innerHTML = requests.map(r => `<option value="${r.id}">#${r.id}: ${r.crop} (${r.qty} طن — ${r.state})</option>`).join("");
+    }
+
+    function jumpMatch(id) {
+      switchTab("matching");
+      document.getElementById("matchReqSel").value = String(id);
+      runMatching();
+    }
+
+    function runMatching() {
+      const req = requests.find(r => r.id === Number(document.getElementById("matchReqSel").value)) || requests[0];
+      const scored = listings.map(l => {
+        const missing = [];
+        let cropPts = l.crop === req.crop ? 25 : 0;
+        if (l.crop === req.crop) {
+          if (req.maxMoisture && l.moisture === null) missing.push("الرطوبة");
+          else if (!req.maxMoisture || l.moisture <= req.maxMoisture) cropPts += 10;
+        }
+        let pricePts = 0, qtyPts = 0;
+        if (l.unit !== "طن") { missing.push("وزن الوحدة غير موحّد"); }
+        else {
+          pricePts = l.price <= req.targetPrice ? 25 : Math.max(0, Math.round(25 * (1 - (l.price - req.targetPrice) / (req.targetPrice * 0.3))));
+          qtyPts = l.qty >= req.qty ? 20 : Math.round(20 * (l.qty / req.qty));
+        }
+        const locPts = l.state === req.state ? 10 : 4;
+        const datePts = l.date <= req.neededBy ? 10 : 5;
+        const total = l.crop === req.crop ? cropPts + pricePts + qtyPts + locPts + datePts : Math.min(18, locPts + datePts);
+        return { l, total, cropPts, pricePts, qtyPts, locPts, datePts, missing };
+      }).sort((a, b) => b.total - a.total);
+
+      document.getElementById("matchResults").innerHTML = scored.slice(0, 3).map(s => `
+        <div class="listing-card" style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${s.l.crop} — ${s.l.variety} (${s.l.state})</strong>
+            <span class="badge ${s.total >= 70 ? "badge-green" : "badge-gold"}">${s.total}%</span>
+          </div>
+          ${[
+            ["المواصفات والمحصول (35%)", s.cropPts, 35],
+            ["السعر (25%)", s.pricePts, 25],
+            ["الكمية (20%)", s.qtyPts, 20],
+            ["الموقع (10%)", s.locPts, 10],
+            ["الموعد (10%)", s.datePts, 10],
+          ].map(([lbl, val, max]) => `
+            <div class="bar-row"><div class="bar-head"><span>${lbl}</span><strong>${val}/${max}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round((val/max)*100)}%"></div></div></div>
+          `).join("")}
+          ${s.missing.length ? `<div class="advisory" style="margin-top:4px;">بيانات مفقودة (لم تُحتسب إيجابياً): ${s.missing.join("، ")}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function runPriceAI() {
+      const c = document.getElementById("aiCropSel").value;
+      const s = document.getElementById("aiStateSel").value;
+      const p = Number(document.getElementById("aiPriceIn").value || 0);
+      const arr = priceRef[c]?.[s] || [0];
+      const sorted = [...arr].sort((a, b) => a - b);
+      const med = sorted[Math.floor(sorted.length / 2)];
+      const diff = med ? (((p - med) / med) * 100).toFixed(1) : 0;
+      document.getElementById("aiResult").innerHTML = `
+        <div style="background:var(--brand-soft);border-radius:10px;padding:12px;">
+          <div style="font-size:0.82rem;color:var(--brand);font-weight:700;">${c} • ولاية ${s} (${arr.length} مشاهدات مرجعية)</div>
+          <div class="price-big" style="margin:4px 0;">الوسيط الإرشادي: ${fmt(med)} SDG / طن</div>
+          <div class="panel-sub">النطاق: ${fmt(sorted[0])} — ${fmt(sorted[sorted.length - 1])} SDG</div>
+          ${p ? `<div style="margin-top:6px;font-size:0.84rem;font-weight:700;">سعر البائع: ${diff > 0 ? "+" + diff : diff}% عن الوسيط</div>` : ""}
+        </div>
+      `;
+    }
+
+    function updateSim() {
+      const aq = Number(document.getElementById("simAgreedQty").value || 0);
+      const rq = Number(document.getElementById("simReceivedQty").value || 0);
+      const pr = Number(document.getElementById("simPrice").value || 0);
+      const disp = document.getElementById("simDispute").checked;
+      const orig = aq * pr;
+      const finalVal = Math.min(aq, rq) * pr;
+      const feeEach = finalVal * 0.01;
+      document.getElementById("simOutput").innerHTML = [
+        ["القيمة الأصلية", `${fmt(orig)} SDG`, "قبل الفحص"],
+        ["القيمة النهائية المعتمدة", `${fmt(finalVal)} SDG`, rq < aq ? "تسوية جزئية" : "مطابق بالكامل"],
+        ["إجمالي العمولة (2%)", `${fmt(feeEach * 2)} SDG`, disp ? "⏸ مجمّدة بسبب النزاع" : "تُستحق عند الاكتمال"],
+        ["حصة كل طرف (1%)", `${fmt(feeEach)} SDG`, "البائع / المشتري"],
+      ].map(([l, v, f]) => `
+        <div class="kpi-card" style="background:var(--card-alt);">
+          <div class="kpi-label">${l}</div>
+          <div class="kpi-value" style="font-size:1.05rem;">${v}</div>
+          <div class="kpi-foot" style="${disp && l.includes("العمولة") ? "color:var(--danger);font-weight:700;" : ""}">${f}</div>
+        </div>
+      `).join("");
+    }
+
+    function updateLog() {
+      const d = Number(document.getElementById("logDist").value || 0);
+      const t = Number(document.getElementById("logTons").value || 0);
+      document.getElementById("logResult").innerHTML = `
+        <div style="font-size:0.82rem;color:var(--brand);font-weight:700;">التقدير المبدئي غير الملزم</div>
+        <div class="price-big">${fmt(d * t * 420)} SDG</div>
+        <div class="panel-sub">منفصل تماماً عن قيمة المحصول (${d} كم × ${t} طن × 420 SDG)</div>
+      `;
+    }
+
+    function renderDecs() {
+      const q = document.getElementById("decSearch").value.trim().toLowerCase();
+      document.getElementById("decTable").innerHTML = decRows
+        .filter(([t, b]) => !q || (t + b).toLowerCase().includes(q))
+        .map(([t, b]) => `<tr><td style="width:260px;"><strong>${t}</strong></td><td>${b}</td></tr>`).join("");
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+      document.getElementById(`tab-${id}`).classList.add("active");
+      document.querySelector(`.nav-tab[data-tab="${id}"]`).classList.add("active");
+      if (id === "matching") { runMatching(); runPriceAI(); }
+    }
+
+    document.querySelectorAll(".nav-tab").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+    document.getElementById("searchBox").oninput = renderListings;
+    document.getElementById("cropFilter").onchange = renderListings;
+    document.getElementById("stateFilter").onchange = renderListings;
+    document.getElementById("runMatchBtn").onclick = runMatching;
+    document.getElementById("aiCalcBtn").onclick = runPriceAI;
+    document.getElementById("decSearch").oninput = renderDecs;
+    document.getElementById("toggleAddBtn").onclick = () => document.getElementById("addForm").classList.toggle("hidden");
+    document.getElementById("saveListingBtn").onclick = () => {
+      listings.unshift({
+        id: Date.now(), crop: document.getElementById("newCrop").value, state: document.getElementById("newState").value,
+        grade: document.getElementById("newGrade").value, variety: document.getElementById("newVariety").value || "صنف محلي",
+        qty: Number(document.getElementById("newQty").value || 10), unit: "طن", price: Number(document.getElementById("newPrice").value || 1000000),
+        loc: "", moisture: null, verified: true, date: "2027-01-05", desc: "عرض مضاف محلياً خلال العرض التفاعلي."
+      });
+      document.getElementById("addForm").classList.add("hidden");
+      renderKPIs(); renderMap(); renderListings();
+    };
+    document.getElementById("compareBtn").onclick = () => {
+      const box = document.getElementById("compareBox");
+      box.classList.remove("hidden");
+      if (selectedCompare.size < 2) {
+        box.innerHTML = `<div class="advisory" style="margin:0;">اختر عرضين على الأقل من البطاقات لإظهار المقارنة.</div>`;
+        return;
+      }
+      const chosen = listings.filter(l => selectedCompare.has(l.id));
+      box.innerHTML = `<h3 class="panel-title" style="margin-bottom:8px;">مقارنة العروض المحددة</h3><div class="table-wrap"><table>
+        <thead><tr><th>المحصول</th><th>الصنف</th><th>الدرجة</th><th>الكمية</th><th>السعر</th><th>الولاية</th><th>الرطوبة</th></tr></thead>
+        <tbody>${chosen.map(l => `<tr><td><strong>${l.crop}</strong></td><td>${l.variety}</td><td>${l.grade}</td><td>${fmt(l.qty)} ${l.unit}</td><td><strong>${fmt(l.price)}</strong></td><td>${l.state}</td><td>${l.moisture ?? "غير مفحوص"}</td></tr>`).join("")}</tbody>
+      </table></div>`;
+    };
+    ["simAgreedQty", "simReceivedQty", "simPrice", "simDispute"].forEach(id => document.getElementById(id).oninput = updateSim);
+    ["logDist", "logTons"].forEach(id => document.getElementById(id).oninput = updateLog);
+    document.getElementById("langBtn").onclick = () => {
+      lang = lang === "ar" ? "en" : "ar";
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.documentElement.lang = lang;
+      document.getElementById("langBtn").textContent = lang === "ar" ? "EN" : "عربي";
+      document.getElementById("brandTitle").textContent = lang === "ar" ? "أغري لينك السودان" : "AGRI LINK SUDAN";
+      document.getElementById("brandSub").textContent = lang === "ar" ? "منصة الوساطة الزراعية الرقمية الذكية للسودان" : "Smart Agricultural Brokerage Platform for Sudan";
+      document.getElementById("tMarket").textContent = lang === "ar" ? "السوق والعروض" : "Marketplace";
+      document.getElementById("tMatch").textContent = lang === "ar" ? "المطابقة والأسعار" : "Matching & AI Price";
+      document.getElementById("tDeals").textContent = lang === "ar" ? "حاسبة الصفقة والعمولة" : "Deal & 2% Commission";
+      document.getElementById("tLog").textContent = lang === "ar" ? "النقل والاستلام" : "Logistics";
+      document.getElementById("tDec").textContent = lang === "ar" ? "سجل القرارات (65)" : "65 Decisions";
+    };
+
+    renderKPIs(); renderMap(); renderListings(); renderRequests(); updateSim(); updateLog(); renderDecs();
+  </script>
+</body>
+</html>

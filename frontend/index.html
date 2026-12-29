@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGRI LINK SUDAN — منصة أغري لينك السودان</title>
+  <meta name="description" content="منصة الوساطة الزراعية الرقمية الذكية للسودان — سوق المحاصيل، المطابقة الذكية، التسعير الإرشادي، التفاوض، اللوجستيات، والعمل دون اتصال." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#0f4c35" />
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="pilot-strip">
+    <span id="pilotBannerText">النطاق التجريبي الأولي: القضارف • سنار • النيل الأبيض | السمسم • الذرة الرفيعة • الفول السوداني</span>
+    <span class="badge-gold" id="commissionBannerText">العمولة المعتمدة: 2% (1% بائع + 1% مشتري) عند اكتمال الصفقة فقط</span>
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="/static/icons/icon.svg" alt="Agri Link Sudan Logo" />
+        <div>
+          <h1 id="brandTitle">أغري لينك السودان</h1>
+          <p id="brandSub">منصة الوساطة الزراعية الذكية</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="sync-chip" id="syncStatusChip">
+          <span class="sync-dot"></span>
+          <span id="syncStatusText">متصل</span>
+        </span>
+        <button class="btn btn-sm" id="langToggleBtn" type="button">EN</button>
+        <a class="btn btn-sm" href="/docs" target="_blank" rel="noopener">API Docs</a>
+        <span id="authSlot"></span>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Main navigation">
+      <button class="nav-tab active" data-view="market" id="tabMarket" type="button">السوق والعروض</button>
+      <button class="nav-tab" data-view="matching" id="tabMatching" type="button">المطابقة والأسعار</button>
+      <button class="nav-tab" data-view="deals" id="tabDeals" type="button">التفاوض والصفقات</button>
+      <button class="nav-tab" data-view="logistics" id="tabLogistics" type="button">النقل والاستلام</button>
+      <button class="nav-tab" data-view="analytics" id="tabAnalytics" type="button">المؤشرات والحوكمة</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="syncPendingBanner" class="pending-banner" style="display:none;">
+      <span><strong id="syncPendingLabel">عمليات بانتظار المزامنة:</strong> <span id="syncPendingCount">0</span></span>
+      <button class="btn btn-sm btn-accent" id="syncNowBtn" type="button">مزامنة الآن</button>
+    </div>
+
+    <!-- KPI Summary Row -->
+    <section class="kpi-grid" id="topKpis"></section>
+
+    <!-- VIEW 1: MARKETPLACE -->
+    <section id="view-market" class="view-section active">
+      <div class="split-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">سوق المحاصيل النشطة</h2>
+              <p class="panel-sub">بطاقات وجداول قابلة للبحث والتصفية والمقارنة والتصدير (القرار 10)</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm" id="toggleViewBtn" type="button">جدول</button>
+              <button class="btn btn-sm" id="compareBtn" type="button">مقارنة المحدد</button>
+              <a class="btn btn-sm" href="/api/v1/marketplace/listings/export/csv">تصدير CSV</a>
+              <button class="btn btn-sm btn-primary" id="openNewListingBtn" type="button">+ نشر عرض محصول</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <input class="input search-grow" id="searchInput" type="search" placeholder="ابحث بالصنف أو الولاية أو الوصف..." />
+            <select class="select" id="filterCrop"><option value="">كل المحاصيل</option></select>
+            <select class="select" id="filterState"><option value="">كل الولايات</option></select>
+            <select class="select" id="filterGrade">
+              <option value="">كل الدرجات</option>
+              <option value="A">درجة A</option>
+              <option value="B">درجة B</option>
+              <option value="C">درجة C</option>
+            </select>
+            <select class="select" id="sortSelect">
+              <option value="newest">الأحدث</option>
+              <option value="price_asc">السعر: الأقل</option>
+              <option value="price_desc">السعر: الأعلى</option>
+              <option value="qty_desc">الأكبر كمية</option>
+            </select>
+          </div>
+
+          <div id="listingsContainer"></div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <h2 class="panel-title">خارطة الولايات التجريبية (GIS)</h2>
+            <p class="panel-sub">القضارف • سنار • النيل الأبيض (مع دعم كل 18 ولاية — القرار 18)</p>
+            <div class="sudan-map-wrap" id="sudanMapBox" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">طلبات الشراء المفتوحة</h2>
+            <p class="panel-sub">اضغط «مطابقة ذكية» لتشغيل محرك الأوزان المفسَّرة</p>
+            <div id="requestsList" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MATCHING & AI PRICING -->
+    <section id="view-matching" class="view-section">
+      <div class="split-grid">
+        <div class="panel">
+          <h2 class="panel-title">محرك المطابقة الذكية المفسَّر (القرار 13)</h2>
+          <p class="panel-sub">الأوزان الأولية: 35% مواصفات ومحصول • 25% سعر • 20% كمية • 10% موقع • 10% موعد — البيانات المفقودة لا تُحتسب إيجابياً أبداً</p>
+          <div class="toolbar" style="margin-top:12px;">
+            <select class="select search-grow" id="matchRequestSelect"></select>
+            <button class="btn btn-primary" id="runMatchBtn" type="button">تشغيل المطابقة</button>
+          </div>
+          <div id="matchResultsBox"></div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <h2 class="panel-title">التسعير الإرشادي بالذكاء الاصطناعي (القرار 11)</h2>
+            <p class="panel-sub">مبني على مشاهدات تاريخية موثقة المصدر والتاريخ دون ضمان أو اختلاق أسعار</p>
+            <div class="form-grid" style="margin-top:12px;">
+              <div class="form-field">
+                <label for="aiCrop">المحصول</label>
+                <select class="select" id="aiCrop"></select>
+              </div>
+              <div class="form-field">
+                <label for="aiState">الولاية</label>
+                <select class="select" id="aiState"></select>
+              </div>
+              <div class="form-field">
+                <label for="aiGrade">درجة الجودة</label>
+                <select class="select" id="aiGrade"><option value="A">A</option><option value="B">B</option></select>
+              </div>
+              <div class="form-field">
+                <label for="aiSellerPrice">سعر البائع المقترح (ج.س/طن)</label>
+                <input class="input" id="aiSellerPrice" type="number" placeholder="مثال: 3150000" />
+              </div>
+              <div class="full-col">
+                <button class="btn btn-primary" id="runPriceBtn" type="button" style="width:100%;">عرض التحليل السعري الإرشادي</button>
+              </div>
+            </div>
+            <div id="aiPriceResult" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">سجل نماذج الذكاء الاصطناعي (القرار 49)</h2>
+            <div id="aiModelsBox" style="margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: NEGOTIATION & DEALS -->
+    <section id="view-deals" class="view-section">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">الصفقات والاتفاقيات والعمولات (القرارات 2، 3، 5، 14)</h2>
+            <p class="panel-sub">يتطلب عرض الصفقات والمحادثات تسجيل الدخول (يمكنك استخدام الحسابات التجريبية الجاهزة)</p>
+          </div>
+        </div>
+        <div id="dealsBox"></div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title">المحادثات والتفاوض النشط</h2>
+        <div id="conversationsBox" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: LOGISTICS & DELIVERY -->
+    <section id="view-logistics" class="view-section">
+      <div class="split-grid">
+        <div class="panel">
+          <h2 class="panel-title">مزودو النقل المعتمدون (القرارات 38–39)</h2>
+          <p class="panel-sub">المنصة تنسق مزودين مستقلين ولا تملك أسطولاً وتفصل تكلفة النقل عن قيمة المحصول</p>
+          <div id="providersBox" style="margin-top:10px;"></div>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">طلبات النقل والتتبع (القرارات 40–45)</h2>
+          <p class="panel-sub">تقدير النقل غير ملزم؛ وصول المركبة وحده لا يثبت التسليم</p>
+          <div id="transportRequestsBox" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ANALYTICS & GOVERNANCE -->
+    <section id="view-analytics" class="view-section">
+      <div class="split-grid">
+        <div class="panel">
+          <h2 class="panel-title">مقارنة الولايات التجريبية والمحاصيل (القرار 26)</h2>
+          <div id="analyticsChartsBox" style="margin-top:12px;"></div>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">سياسات الاحتفاظ بالبيانات والحوكمة (القرار 53)</h2>
+          <div id="retentionBox" style="margin-top:10px;"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title">سجل التدقيق الأمني (Admin Audit Log)</h2>
+        <div id="auditLogBox" style="margin-top:10px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer" id="footerText">
+    نموذج تشغيلي أولي (MVP) مبني على خط الأساس المعتمد — القرارات 1 إلى 65.
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <div class="panel-header">
+        <h3 class="panel-title">تسجيل الدخول إلى المنصة</h3>
+        <button class="btn btn-sm" onclick="closeModal('loginModal')" type="button">✕</button>
+      </div>
+      <p class="panel-sub" style="margin-bottom:10px;">حسابات تجريبية جاهزة (كلمة المرور للجميع: <code>Password123!</code>):</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+        <button class="btn btn-sm" onclick="fillDemo('+249911000002')" type="button">مزارع (القضارف)</button>
+        <button class="btn btn-sm" onclick="fillDemo('+249911000004')" type="button">مشتري (النيل الأبيض)</button>
+        <button class="btn btn-sm" onclick="fillDemo('+249911000006')" type="button">وسيط (سنار)</button>
+        <button class="btn btn-sm" onclick="fillDemo('+249911000001')" type="button">إدارة (Admin)</button>
+      </div>
+      <form id="loginForm" class="form-grid">
+        <div class="form-field full-col">
+          <label>رقم الهاتف</label>
+          <input class="input" id="loginPhone" required value="+249911000002" />
+        </div>
+        <div class="form-field full-col">
+          <label>كلمة المرور</label>
+          <input class="input" id="loginPassword" type="password" required value="Password123!" />
+        </div>
+        <div class="full-col">
+          <button class="btn btn-primary" type="submit" style="width:100%;">دخول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NEW LISTING MODAL -->
+  <div class="modal-backdrop" id="listingModal">
+    <div class="modal">
+      <div class="panel-header">
+        <h3 class="panel-title">نشر عرض محصول جديد (يدعم العمل دون اتصال)</h3>
+        <button class="btn btn-sm" onclick="closeModal('listingModal')" type="button">✕</button>
+      </div>
+      <form id="newListingForm" class="form-grid">
+        <div class="form-field"><label>المحصول</label><select class="select" id="nlCrop" required></select></div>
+        <div class="form-field"><label>الولاية</label><select class="select" id="nlState" required></select></div>
+        <div class="form-field"><label>الصنف</label><input class="input" id="nlVariety" placeholder="مثال: أبيض القضارف" /></div>
+        <div class="form-field"><label>الدرجة</label><select class="select" id="nlGrade"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div>
+        <div class="form-field"><label>الكمية</label><input class="input" id="nlQty" type="number" step="0.1" required value="15" /></div>
+        <div class="form-field"><label>الوحدة (القرار 17)</label><select class="select" id="nlUnit"><option value="ton">طن (ton)</option><option value="kg">كيلوجرام (kg)</option><option value="sack">جوال (sack)</option><option value="bag">كيس (bag)</option></select></div>
+        <div class="form-field"><label>السعر المطلوب (SDG)</label><input class="input" id="nlPrice" type="number" required value="3100000" /></div>
+        <div class="form-field"><label>تاريخ التوفر</label><input class="input" id="nlDate" type="date" required value="2027-01-05" /></div>
+        <div class="form-field"><label>وزن الوحدة كجم (للجوال/الكيس)</label><input class="input" id="nlUnitKg" type="number" placeholder="اختياري (مثال: 100)" /></div>
+        <div class="form-field"><label>الرطوبة % (اختياري)</label><input class="input" id="nlMoisture" type="number" step="0.1" placeholder="لا يُفترض إن تُرك فارغاً" /></div>
+        <div class="form-field full-col"><label>الوصف</label><textarea class="textarea" id="nlDesc" rows="2" placeholder="تفاصيل التعبئة ومكان التحميل..."></textarea></div>
+        <div class="full-col">
+          <button class="btn btn-primary" type="submit" style="width:100%;">حفظ ونشر العرض</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- COMPARE MODAL -->
+  <div class="modal-backdrop" id="compareModal">
+    <div class="modal" style="max-width:760px;">
+      <div class="panel-header">
+        <h3 class="panel-title">مقارنة العروض المحددة</h3>
+        <button class="btn btn-sm" onclick="closeModal('compareModal')" type="button">✕</button>
+      </div>
+      <div id="compareBox"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/db.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
